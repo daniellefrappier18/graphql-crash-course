@@ -26,6 +26,39 @@ const resolvers = {
             return db.reviews.find((review) => review.id === args.id);
         }
     }
+    ,
+    Game: {
+        reviews(parent) {
+            return db.reviews.filter((review) => review.gameId === parent.id);
+        }
+    },
+    Author: {
+        reviews(parent) {
+            return db.reviews.filter((review) => review.authorId === parent.id);
+        }
+    },
+    Review: {
+        author(parent) {
+            return db.authors.find((author) => author.id === parent.authorId);
+        },
+        game(parent) {
+            return db.games.find((game) => game.id === parent.gameId);
+        }
+    },
+    Mutation: {
+        deleteGame(_, args) {
+            db.games = db.games.filter((game) => game.id !== args.id);
+            return db.games;
+        },
+        addGame(_, args) {
+            let game = {
+                ...args.game,
+                id: Math.floor(Math.random() * 10000).toString()
+            }
+            db.games.push(game);
+            return game;
+        }
+    },
 }
 
 // server setup
